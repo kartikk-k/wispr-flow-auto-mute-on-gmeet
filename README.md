@@ -4,6 +4,8 @@ A macOS menu bar app that mutes your Google Meet microphone while you dictate wi
 
 Works with hold-to-talk and hands-free dictation in Safari and Google Chrome.
 
+**Enabled** turns automatic muting on or off. **Auto-detect** starts monitoring Wispr when you join a Meet call and stops when you leave. Both options are on by default. Turn off Auto-detect to monitor Wispr whenever Enabled is checked.
+
 ## Install
 
 1. [Download the DMG from the latest release](https://github.com/kartikk-k/wispr-flow-auto-mute-on-gmeet/releases/latest).

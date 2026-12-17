@@ -6,8 +6,6 @@ contents="$app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 cp Info.plist "$contents/Info.plist"
 cp Resources/meet.js "$contents/Resources/"
-osacompile -o "$contents/Resources/Meet.scpt" Resources/Meet.applescript
-osacompile -o "$contents/Resources/SafariMeet.scpt" Resources/SafariMeet.applescript
 swiftc -O -target "$(uname -m)-apple-macos14.4" Sources/*.swift -o "$contents/MacOS/AutoMicMute"
 if [[ "${SIGN_IDENTITY:--}" == "-" ]]; then
   codesign --force --sign - "$app"

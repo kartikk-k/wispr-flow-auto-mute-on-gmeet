@@ -42,6 +42,13 @@ final class DictationActivity {
         RunLoop.main.add(timer, forMode: .common)
     }
 
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+        audio.stop()
+        close()
+    }
+
     private func publish() {
         let next = wisprPID == nil ? false : (historyState ?? audioState)
         if next != published { published = next; changed(next) }

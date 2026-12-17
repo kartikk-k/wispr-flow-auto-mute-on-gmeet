@@ -6,7 +6,6 @@ enum MeetingBrowser: String, CaseIterable {
     case chrome = "com.google.Chrome"
 
     var name: String { self == .safari ? "Safari" : "Google Chrome" }
-    var script: String { self == .safari ? "SafariMeet" : "Meet" }
     var isRunning: Bool { !NSRunningApplication.runningApplications(withBundleIdentifier: rawValue).isEmpty }
 
     func permission(prompt: Bool) -> OSStatus {

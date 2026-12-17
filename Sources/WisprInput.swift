@@ -23,6 +23,14 @@ final class WisprInput {
         refresh()
     }
 
+    func stop() {
+        var list = address(kAudioHardwarePropertyProcessObjectList)
+        AudioObjectRemovePropertyListenerBlock(system, &list, .main, processListChanged)
+        var input = address(kAudioProcessPropertyIsRunningInput)
+        for id in inputs { AudioObjectRemovePropertyListenerBlock(id, &input, .main, inputChanged) }
+        inputs.removeAll()
+    }
+
     func refresh() {
         var property = address(kAudioHardwarePropertyProcessObjectList)
         var size: UInt32 = 0
